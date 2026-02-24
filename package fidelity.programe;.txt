@@ -1,0 +1,149 @@
+package fidelity.programe;
+ 
+public class Tasktwo {
+ 
+	public static void main(String[] args) {
+
+		// TODO Auto-generated method stub
+
+		double finalBill = calculateBill(1600,false);
+
+		System.out.println("Final Bill Amount: " + finalBill);
+ 
+	}
+
+	public static double calculateBill (double amount , boolean isFirstOrder) {
+
+		double discount = 0;
+
+		if (amount < 500) {
+
+			discount = 0;
+
+		}
+
+		else if (amount >= 500 && amount < 1500) {
+
+			discount = 0.05;
+
+		}
+
+		else if (amount >= 1500) {
+
+			discount = 0.10 ;
+
+		}
+
+		amount = amount - (amount * discount);
+
+		if(isFirstOrder) {
+
+			amount = amount - (amount * 0.02);
+
+		}
+
+		return amount;
+
+	}
+
+ 
+}
+
+ -----------------------------------------------------------------
+package fidelity.programe;
+ 
+public class Taskthree {
+ 
+	public static void main(String[] args) {
+
+		// TODO Auto-generated method stub
+
+		String result = loanDecision(25, 30000, 720);
+
+		System.out.println(result);
+
+	}
+ 
+	public static String loanDecision(int age, int salary, int creditScore) {
+
+		if(age >= 21) {
+
+			if(salary >=25000) {
+
+				if (creditScore >700) {
+
+					return "Approved" ;
+
+				} 
+
+				else {
+
+					return "Rejected Low credit score" ;
+
+				}
+
+			} else {
+
+				return "Rejected Low salary";
+
+				}
+
+		} else {
+
+			return "Rejected under age";
+
+		}
+
+	}
+
+}
+
+
+
+--------------------------------------------------
+ 
+package fidelity.programe;
+ 
+public class Java {
+
+	static double getFinalAmount(double amount , boolean isMember) {
+ 
+		if (amount > 1000) {
+
+			if (isMember) {
+
+				return amount - (amount * 0.20);
+
+			}
+
+			else {
+
+				return amount - (amount * 0.10);
+
+			}
+
+		}
+
+		else {
+
+			return amount ;
+
+		}
+
+	}
+ 
+	public static void main (String[] args)
+
+	{
+
+		System.out.println(getFinalAmount(1200,true));
+
+		System.out.println(getFinalAmount(1200,false));
+
+		System.out.println(getFinalAmount(800,true));
+
+	}
+
+}
+
+ 
